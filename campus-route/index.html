@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Route Finder</title><link rel="stylesheet" href="../design.css">
+<script src='app.js' defer></script>
+</head><body style="--hero:#51372c"><main>
+<nav aria-label="Navigation"><a href="../index.html">All projects</a></nav>
+<header><h1>Campus Route Finder</h1><p>Compare walking routes across a fictional campus, with the option to avoid stairs.</p></header>
+<div class="grid"><section class="panel"><h2>Find a route</h2><form id="route">
+<label for="start">From</label><select id="start"></select>
+<label for="end">To</label><select id="end"></select>
+<label><input id="stepfree" type="checkbox"> Step-free only</label>
+<button>Find route</button></form></section>
+<section class="panel"><h2>Directions</h2><div class="output" id="directions" role="status"></div></section></div>
+</main></body></html>

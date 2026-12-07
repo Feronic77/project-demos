@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbank Learning Centre</title><link rel="stylesheet" href="../design.css">
+<script src='app.js' defer></script>
+</head><body style="--hero:#253f31"><main>
+<nav aria-label="Navigation"><a href="../index.html">All projects</a></nav>
+<header><h1>Riverbank Learning Centre</h1><p>A fictional school website with an open-day planner for prospective families.</p></header>
+<nav aria-label="School"><a href="#programmes">Programmes</a><a href="#visit">Plan a visit</a><a href="#access">Access</a></nav>
+<div class="grid">
+<section class="panel" id="programmes"><h2>Programmes</h2>
+<p><strong>Primary:</strong> project-based reading, numeracy and outdoor learning.</p>
+<p><strong>Middle school:</strong> science labs, literature circles and community projects.</p>
+<p><strong>Secondary:</strong> subject pathways, design studio and a supervised capstone.</p>
+</section>
+<section class="panel" id="visit"><h2>Open-day planner</h2>
+<form id="planner"><label for="year">Programme</label>
+<select id="year"><option value="primary">Primary</option><option value="middle">Middle school</option><option value="secondary">Secondary</option></select>
+<label for="access-needs">Route preference</label>
+<select id="access-needs"><option value="standard">Standard</option><option value="stepfree">Step-free</option></select>
+<button>Show itinerary</button></form>
+<div id="itinerary" class="output" role="status">Choose a programme to see a sample itinerary.</div></section>
+<section class="panel" id="access"><h2>Visiting the campus</h2>
+<p>The fictional east entrance has a ramp. The reception desk, library and science lab are on the ground floor.</p>
+<p>This planner uses sample times and does not take bookings.</p></section></div>
+</main></body></html>

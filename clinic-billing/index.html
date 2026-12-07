@@ -1,19 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harbor Clinic Billing</title><link rel="stylesheet" href="../design.css">
-<script src='app.js' defer></script>
-</head><body class="clinic-billing" style="--hero:#24334c"><main>
-<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Billing workspace</span></nav>
-<header><div class="eyebrow">Invoice builder and export</div><h1>Harbor Clinic Billing</h1><p>A billing workflow for a fictional clinic. All services, rates and references are demonstration data.</p></header>
-<div class="grid"><section class="panel"><h2>Add services</h2>
-<form id="line"><label for="service">Service</label>
-<select id="service"><option value="visit">General consultation · ₹500</option>
-<option value="lab">Sample lab panel · ₹350</option><option value="scan">Sample imaging · ₹900</option></select>
-<label for="qty">Quantity</label><input id="qty" type="number" min="1" max="99" value="1" required>
-<button>Add service</button></form></section>
-<section class="panel"><h2>Invoice HC-DEMO-001</h2>
-<div class="table-wrap"><table><thead><tr><th>Service</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="items"></tbody></table></div>
-<form id="payment"><label for="paid">Amount paid (₹)</label><input id="paid" inputmode="decimal" pattern="[0-9]{1,7}([.][0-9]{1,2})?" value="0" required>
-<button>Record payment</button></form>
-<div class="money-grid"><div>Subtotal<strong id="subtotal"></strong></div><div>Paid<strong id="amount-paid"></strong></div><div>Balance due<strong id="balance"></strong></div></div><p id="totals" class="output" role="status"></p><button id="export" type="button">Download invoice</button> <button id="clear-payment" class="quiet" type="button">Clear payment</button></section></div>
-</main></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Clinic | Billing workspace</title><link rel="stylesheet" href="../product.css"><script src="app.js" defer></script></head>
+<body class="billing">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar"><div class="shell">
+<a class="brand" href="./"><span class="mark">H</span>Harbor Clinic</a>
+<a href="../">All demos</a>
+</div></header>
+<main class="shell workspace" id="content">
+  <div class="page-heading"><div><h1>Invoice workspace</h1><p>Build an invoice, record a sample payment, and export a copy.</p></div><span class="status-tag">Demo data</span></div>
+  <div class="billing-layout">
+    <section class="surface catalog-panel" aria-labelledby="services">
+      <h2 id="services">Service catalog</h2>
+      <p>Select a service to add it to this invoice.</p>
+      <div class="service-list">
+        <button class="service" type="button" data-service="visit"><span><strong>General consultation</strong><small>Consultation</small></span><span>₹500 <b aria-hidden="true">+</b></span></button>
+        <button class="service" type="button" data-service="lab"><span><strong>Sample lab panel</strong><small>Diagnostics</small></span><span>₹350 <b aria-hidden="true">+</b></span></button>
+        <button class="service" type="button" data-service="scan"><span><strong>Sample imaging</strong><small>Radiology</small></span><span>₹900 <b aria-hidden="true">+</b></span></button>
+      </div>
+    </section>
+    <section class="surface invoice" aria-labelledby="invoice-title">
+      <div class="invoice-head"><div><p class="kicker">HC-DEMO-001</p><h2 id="invoice-title">Invoice</h2></div><span class="status-tag" id="invoice-state">Draft</span></div>
+      <div id="empty-invoice" class="empty"><p><strong>Your invoice is empty</strong></p><p>Add a service from the catalog to get started.</p></div>
+      <div class="table-wrap" id="invoice-table" hidden><table><thead><tr><th scope="col">Service</th><th scope="col">Quantity</th><th scope="col">Amount</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody id="items"></tbody></table></div>
+      <dl class="money-grid"><div><dt>Subtotal</dt><dd id="subtotal"></dd></div><div><dt>Paid</dt><dd id="amount-paid"></dd></div><div class="due"><dt>Balance due</dt><dd id="balance"></dd></div></dl>
+      <form id="payment" class="payment-form">
+        <div><label for="paid">Amount paid (₹)</label><input id="paid" inputmode="decimal" pattern="[0-9]{1,7}([.][0-9]{1,2})?" value="0" required></div>
+        <button id="record" type="submit" class="quiet">Record payment</button>
+      </form>
+      <p id="totals" class="feedback" role="status"></p>
+      <div class="toolbar"><button id="export" type="button">Download invoice</button><button id="clear-payment" class="quiet" type="button">Clear payment</button></div>
+    </section>
+  </div>
+</main>
+
+</body></html>

@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workshop Volunteer Roster</title><link rel="stylesheet" href="../design.css">
-<script src='app.js' defer></script>
-</head><body class="volunteer-roster" style="--hero:#58364b"><main>
-<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Scheduling workspace</span></nav>
-<header><div class="eyebrow">Shift assignments</div><h1>Workshop Volunteer Roster</h1><p>Coordinate a fictional campus workshop with role capacities and overlapping shifts.</p></header>
-<div class="grid"><section class="panel"><h2>Assign a volunteer</h2>
-<form id="assign"><label for="volunteer">Sample volunteer</label>
-<select id="volunteer"><option>Asha</option><option>Ravi</option><option>Maya</option></select>
-<label for="shift">Shift</label><select id="shift"></select><button>Assign</button></form>
-<p class="output" id="status" role="status">Assignments stay in this browser.</p></section>
-<section class="panel"><h2>Shift roster</h2><p id="capacity" class="summary"></p><div class="table-wrap"><table>
-<thead><tr><th>Shift</th><th>Assigned</th><th>Action</th></tr></thead><tbody id="roster"></tbody></table></div></section></div>
-</main></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Desk | Workshop roster</title><link rel="stylesheet" href="../product.css"><script src="app.js" defer></script></head>
+<body class="roster">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar"><div class="shell"><a class="brand" href="./"><span class="mark">V</span>Volunteer Desk</a><a href="../">All demos</a></div></header>
+<main class="shell workspace" id="content">
+  <div class="page-heading"><div><h1>Workshop roster</h1><p>Plan coverage for a sample campus workshop. Assignments are saved in this browser.</p></div><span class="status-tag">3 shifts</span></div>
+  <section class="surface assign-panel"><h2>Assign a volunteer</h2>
+    <form id="assign">
+      <div><label for="volunteer">Volunteer</label><select id="volunteer"><option>Asha</option><option>Ravi</option><option>Maya</option></select></div>
+      <div><label for="shift">Shift</label><select id="shift"></select></div><button>Assign volunteer</button>
+    </form><p class="feedback" id="status" role="status">Choose a volunteer and shift to get started.</p>
+  </section>
+  <section class="roster-section"><div class="page-heading"><h2>Shift coverage</h2><p id="capacity"></p></div><div id="roster" class="roster-grid"></div></section>
+</main>
+
+</body></html>

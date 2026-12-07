@@ -29,9 +29,77 @@ function route(start,end,stepfree) {
     }
   }
 }
+const points = {
+  "Main Gate": [92,360],
+  "Courtyard": [270,280],
+  "Library": [538,179],
+  "East Ramp": [435,370],
+  "Design Lab": [665,318],
+  "Auditorium Balcony": [257,106],
+};
+const context = document.querySelector("#map").getContext("2d");
+
+function drawMap(path = []) {
+  context.clearRect(0, 0, 800, 510);
+  context.fillStyle = "#f1f6ef";
+  context.fillRect(0, 0, 800, 510);
+  context.strokeStyle = "#dee9dd";
+  context.lineWidth = 1;
+  for (let x = 24; x < 800; x += 24) {
+    context.beginPath();
+    context.moveTo(x, 0);
+    context.lineTo(x, 510);
+    context.stroke();
+  }
+  for (let y = 24; y < 510; y += 24) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(800, y);
+    context.stroke();
+  }
+  for (const [from, to, , stairs] of edges) {
+    context.beginPath();
+    context.moveTo(...points[from]);
+    context.lineTo(...points[to]);
+    context.strokeStyle = stairs ? "#a1704f" : "#a8b8a8";
+    context.setLineDash(stairs ? [8,7] : []);
+    context.lineWidth = 4;
+    context.stroke();
+  }
+  context.setLineDash([]);
+  if (path.length) {
+    context.beginPath();
+    context.moveTo(...points[path[0]]);
+    for (const point of path.slice(1)) context.lineTo(...points[point]);
+    context.lineWidth = 8;
+    context.strokeStyle = "#377456";
+    context.lineCap = "round";
+    context.stroke();
+  }
+  context.font = "600 24px Segoe UI, sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  for (const [name,[x,y]] of Object.entries(points)) {
+    const active = path.includes(name);
+    context.beginPath();
+    context.arc(x,y,10,0,2*Math.PI);
+    context.fillStyle = active ? "#377456" : "#fff";
+    context.fill();
+    context.strokeStyle = active ? "#fff" : "#738674";
+    context.lineWidth = 3;
+    context.stroke();
+    const width = context.measureText(name).width + 16;
+    context.fillStyle = "#f8fbf5";
+    context.fillRect(x-width/2,y-53,width,33);
+    context.fillStyle = "#284236";
+    context.fillText(name,x,y-36);
+  }
+}
+
 function display() {
   const result=route(document.querySelector("#start").value,document.querySelector("#end").value,document.querySelector("#stepfree").checked);
   const output=document.querySelector("#directions");
+  drawMap(result?.stops);
   if(!result) {output.textContent="No route meets this preference.";return;}
   const title=document.createElement("strong");
   title.textContent=`Estimated walk: ${result.minutes} min`;

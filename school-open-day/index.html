@@ -1,25 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riverbank Learning Centre</title><link rel="stylesheet" href="../design.css">
-<script src='app.js' defer></script>
-</head><body class="school-open-day" style="--hero:#253f31"><main>
-<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Education website</span></nav>
-<header><div class="eyebrow">Programmes and campus visits</div><h1>Riverbank Learning Centre</h1><p>A fictional school website with an open-day planner for prospective families.</p></header>
-<nav aria-label="School"><a href="#programmes">Programmes</a><a href="#visit">Plan a visit</a><a href="#access">Access</a></nav>
-<div class="grid">
-<section class="panel" id="programmes"><h2>Programmes</h2>
-<h3>Primary</h3><p>project-based reading, numeracy and outdoor learning.</p>
-<h3>Middle school</h3><p>science labs, literature circles and community projects.</p>
-<h3>Secondary</h3><p>subject pathways, design studio and a supervised capstone.</p>
-</section>
-<section class="panel" id="visit"><h2>Open-day planner</h2>
-<form id="planner"><label for="year">Programme</label>
-<select id="year"><option value="primary">Primary</option><option value="middle">Middle school</option><option value="secondary">Secondary</option></select>
-<label for="access-needs">Route preference</label>
-<select id="access-needs"><option value="standard">Standard</option><option value="stepfree">Step-free</option></select>
-<button>Show itinerary</button></form>
-<div id="itinerary" class="output" role="status">Choose a programme to see a sample itinerary.</div><button id="print-plan" type="button" hidden>Print itinerary</button></section>
-<section class="panel" id="access"><h2>Visiting the campus</h2>
-<p>The fictional east entrance has a ramp. The reception desk, library and science lab are on the ground floor.</p>
-<p>This planner uses sample times and does not take bookings.</p></section></div>
-</main></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbank Learning Centre | Open day</title><link rel="stylesheet" href="../product.css"><script src="app.js" defer></script></head>
+<body class="school">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar"><div class="shell">
+<a class="brand" href="./"><span class="mark">R</span>Riverbank</a>
+<nav aria-label="School"><a href="#programmes">Programmes</a><a href="#visit">Plan a visit</a><a href="../">All demos</a></nav>
+</div></header>
+<main class="shell school-main" id="content">
+  <section class="school-hero" aria-labelledby="school-title">
+    <div><p class="kicker">Riverbank Learning Centre</p><h1 id="school-title">Come see how we learn.</h1><p>Walk through our sample campus, explore each programme, and plan an open-day visit that works for your family.</p><a class="button" href="#visit">Plan your visit</a></div>
+    <img src="campus.jpg" width="1440" height="960" alt="Illustration of the fictional Riverbank campus with brick buildings and a landscaped courtyard">
+  </section>
+  <section id="programmes" class="programmes" aria-labelledby="programmes-title"><h2 id="programmes-title">Find your programme</h2>
+    <div class="programme-grid">
+      <article class="surface"><span class="programme-icon" aria-hidden="true">A</span><h3>Primary</h3><p>Project-based reading, numeracy and outdoor learning.</p><button class="quiet" data-programme="primary" type="button">Plan a primary visit</button></article>
+      <article class="surface"><span class="programme-icon warm" aria-hidden="true">B</span><h3>Middle school</h3><p>Science labs, literature circles and community projects.</p><button class="quiet" data-programme="middle" type="button">Plan a middle school visit</button></article>
+      <article class="surface"><span class="programme-icon cool" aria-hidden="true">C</span><h3>Secondary</h3><p>Subject pathways, design studio and a supervised capstone.</p><button class="quiet" data-programme="secondary" type="button">Plan a secondary visit</button></article>
+    </div>
+  </section>
+  <section class="surface visit-layout" id="visit" aria-labelledby="visit-title">
+    <div><h2 id="visit-title">Plan an open-day visit</h2>
+    <form id="planner"><label for="year">Programme</label><select id="year"><option value="primary">Primary</option><option value="middle">Middle school</option><option value="secondary">Secondary</option></select>
+    <label for="access-needs">Access preference</label><select id="access-needs"><option value="standard">Standard</option><option value="stepfree">Step-free route</option></select>
+    <button>Show itinerary</button></form></div>
+    <div class="schedule"><h3>Your itinerary</h3><div id="itinerary" role="status">Choose a programme to see a sample itinerary.</div><button id="print-plan" class="quiet" type="button" hidden>Print itinerary</button></div>
+  </section>
+  <footer>This sample school is fictional. The planner does not take bookings.</footer>
+</main>
+
+</body></html>

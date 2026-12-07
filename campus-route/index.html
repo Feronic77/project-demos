@@ -1,14 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campus Route Finder</title><link rel="stylesheet" href="../design.css">
-<script src='app.js' defer></script>
-</head><body class="campus-route" style="--hero:#51372c"><main>
-<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Accessibility tool</span></nav>
-<header><div class="eyebrow">Campus directions</div><h1>Campus Route Finder</h1><p>Compare walking routes across a fictional campus, with the option to avoid stairs.</p></header>
-<div class="grid"><section class="panel"><h2>Find a route</h2><form id="route">
-<label for="start">From</label><select id="start"></select>
-<label for="end">To</label><select id="end"></select>
-<label><input id="stepfree" type="checkbox"> Step-free only</label>
-<div class="toolbar"><button>Find route</button><button id="swap" type="button" class="quiet">Swap stops</button></div></form></section>
-<section class="panel"><h2>Directions</h2><div class="output" id="directions" role="status"></div></section></div>
-</main></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Routes | Wayfinding demo</title><link rel="stylesheet" href="../product.css"><script src="app.js" defer></script></head>
+<body class="routes">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar"><div class="shell"><a class="brand" href="./"><span class="mark">C</span>Campus Routes</a><a href="../">All demos</a></div></header>
+<main class="shell workspace" id="content">
+  <div class="page-heading"><div><h1>Plan your walk</h1><p>Find the quickest route across a sample campus, with an option to avoid stairs.</p></div></div>
+  <div class="map-layout">
+    <section class="surface route-controls"><h2>Route settings</h2>
+      <form id="route">
+        <label for="start">Starting point</label><select id="start"></select>
+        <label for="end">Destination</label><select id="end"></select>
+        <label class="toggle"><input id="stepfree" type="checkbox"> Avoid stairs</label>
+        <div class="toolbar"><button>Find route</button><button id="swap" type="button" class="quiet">Swap stops</button></div>
+      </form>
+      <div class="directions"><h3>Directions</h3><div id="directions" role="status"></div></div>
+    </section>
+    <section class="surface map-panel"><div class="panel-heading"><h2>Campus map</h2><p>Schematic · estimated walking times</p></div>
+      <canvas id="map" width="800" height="510" aria-hidden="true"></canvas>
+      <p class="map-key"><span><i class="legend route"></i> Selected route</span><span><i class="legend stairs"></i> Stairs</span></p>
+    </section>
+  </div>
+</main>
+
+</body></html>

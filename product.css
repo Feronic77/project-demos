@@ -148,3 +148,4 @@ footer { padding:1.15rem 0 1.7rem; color:var(--muted); }
   .school .topbar,.school-hero,.programmes,.visit-layout form,.visit-layout h2,#print-plan,.school footer { display:none!important; }
   .visit-layout { display:block; border:0; box-shadow:none; }
 }
+.tool-showcase{margin-top:2.25rem}.tool-showcase>h2{margin-bottom:.75rem}.tool-showcase .showcase-card{border-top:3px solid #7988a7}

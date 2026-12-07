@@ -14,6 +14,8 @@ function persist() {
 }
 for(const shift of shifts) document.querySelector("#shift").add(new Option(shift.label,shift.id));
 function render() {
+  const remaining = shifts.reduce((total,shift)=>total+shift.capacity,0)-assignments.length;
+  document.querySelector("#capacity").textContent=assignments.length+" assigned · "+remaining+" openings";
   const table=document.querySelector("#roster");
   table.replaceChildren();
   for(const shift of shifts) {

@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workshop Volunteer Roster</title><link rel="stylesheet" href="../design.css">
 <script src='app.js' defer></script>
-</head><body style="--hero:#58364b"><main>
-<nav aria-label="Navigation"><a href="../index.html">All projects</a></nav>
-<header><h1>Workshop Volunteer Roster</h1><p>Coordinate a fictional campus workshop with role capacities and overlapping shifts.</p></header>
+</head><body class="volunteer-roster" style="--hero:#58364b"><main>
+<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Scheduling workspace</span></nav>
+<header><div class="eyebrow">Shift assignments</div><h1>Workshop Volunteer Roster</h1><p>Coordinate a fictional campus workshop with role capacities and overlapping shifts.</p></header>
 <div class="grid"><section class="panel"><h2>Assign a volunteer</h2>
 <form id="assign"><label for="volunteer">Sample volunteer</label>
 <select id="volunteer"><option>Asha</option><option>Ravi</option><option>Maya</option></select>
 <label for="shift">Shift</label><select id="shift"></select><button>Assign</button></form>
 <p class="output" id="status" role="status">Assignments stay in this browser.</p></section>
-<section class="panel"><h2>Shift roster</h2><div class="table-wrap"><table>
+<section class="panel"><h2>Shift roster</h2><p id="capacity" class="summary"></p><div class="table-wrap"><table>
 <thead><tr><th>Shift</th><th>Assigned</th><th>Action</th></tr></thead><tbody id="roster"></tbody></table></div></section></div>
 </main></body></html>

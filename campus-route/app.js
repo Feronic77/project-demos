@@ -36,6 +36,7 @@ function display() {
   const title=document.createElement("strong");
   title.textContent=`Estimated walk: ${result.minutes} min`;
   const steps=document.createElement("ol");
+  steps.className="route-stops";
   for(const stop of result.stops) {
     const li=document.createElement("li");
     li.textContent=stop;
@@ -45,3 +46,10 @@ function display() {
 }
 document.querySelector("#route").addEventListener("submit",event=>{event.preventDefault();display();});
 display();
+
+document.querySelector("#swap").addEventListener("click", () => {
+  const start = document.querySelector("#start");
+  const end = document.querySelector("#end");
+  [start.value, end.value] = [end.value, start.value];
+  display();
+});

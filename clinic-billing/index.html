@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harbor Clinic Billing</title><link rel="stylesheet" href="../design.css">
 <script src='app.js' defer></script>
-</head><body style="--hero:#24334c"><main>
-<nav aria-label="Navigation"><a href="../index.html">All projects</a></nav>
-<header><h1>Harbor Clinic Billing</h1><p>A billing workflow for a fictional clinic. All services, rates and references are demonstration data.</p></header>
+</head><body class="clinic-billing" style="--hero:#24334c"><main>
+<nav class="brandbar" aria-label="Navigation"><a href="../index.html">All projects</a><span>Billing workspace</span></nav>
+<header><div class="eyebrow">Invoice builder and export</div><h1>Harbor Clinic Billing</h1><p>A billing workflow for a fictional clinic. All services, rates and references are demonstration data.</p></header>
 <div class="grid"><section class="panel"><h2>Add services</h2>
 <form id="line"><label for="service">Service</label>
 <select id="service"><option value="visit">General consultation · ₹500</option>
@@ -15,5 +15,5 @@
 <div class="table-wrap"><table><thead><tr><th>Service</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="items"></tbody></table></div>
 <form id="payment"><label for="paid">Amount paid (₹)</label><input id="paid" inputmode="decimal" pattern="[0-9]{1,7}([.][0-9]{1,2})?" value="0" required>
 <button>Record payment</button></form>
-<p id="totals" class="output" role="status"></p><button id="export" type="button">Download invoice</button></section></div>
+<div class="money-grid"><div>Subtotal<strong id="subtotal"></strong></div><div>Paid<strong id="amount-paid"></strong></div><div>Balance due<strong id="balance"></strong></div></div><p id="totals" class="output" role="status"></p><button id="export" type="button">Download invoice</button> <button id="clear-payment" class="quiet" type="button">Clear payment</button></section></div>
 </main></body></html>

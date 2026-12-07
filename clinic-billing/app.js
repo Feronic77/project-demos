@@ -8,6 +8,11 @@ const note = document.querySelector("#totals");
 function render() {
   const tbody = document.querySelector("#items");
   tbody.replaceChildren();
+  document.querySelector("#subtotal").textContent=money(subtotal());
+  document.querySelector("#amount-paid").textContent=money(paid);
+  document.querySelector("#balance").textContent=money(subtotal()-paid);
+  document.querySelector("#export").disabled=!quantities.size;
+  document.querySelector("#clear-payment").disabled=paid===0;
   for(const [id,qty] of quantities) {
     const row = tbody.insertRow();
     for(const text of [services[id][0],qty,money(services[id][1]*qty)]) row.insertCell().textContent=text;
@@ -55,3 +60,9 @@ document.querySelector("#export").addEventListener("click", () => {
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 render();
+
+document.querySelector("#clear-payment").addEventListener("click", () => {
+  paid = 0;
+  document.querySelector("#paid").value = "0";
+  render();
+});

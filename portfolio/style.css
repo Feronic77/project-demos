@@ -1,0 +1,92 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #171b18;
+  background: #f2f4ed;
+  line-height: 1.6;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #3857a6; outline-offset: 4px; }
+.shell { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: .5rem; padding: .5rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.site-header, .footer, .resume-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap; padding-block: 1.25rem;
+}
+.site-header { border-bottom: 1px solid #b6beb1; }
+.wordmark { font-weight: 750; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: end;
+  gap: clamp(1.5rem, 6vw, 6rem); padding-block: clamp(3rem, 9vw, 7rem);
+}
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.03; }
+h1 { font-size: clamp(5rem, 13vw, 11rem); letter-spacing: -.08em; margin: 0; }
+h1 span { color: #426634; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.04em; margin: 0 0 1rem; }
+.intro { max-width: 31rem; }
+.intro h2 { font-size: 1.7rem; }
+.button {
+  display: inline-block; border: 1px solid #243822; border-radius: .3rem;
+  padding: .65rem 1rem; background: #243822; color: white;
+  text-decoration: none; font: inherit; font-weight: 650; cursor: pointer;
+}
+.button:hover { background: #365431; }
+.projects { padding-block: 2rem 4rem; border-top: 1px solid #b6beb1; }
+.project {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(1.25rem, 5vw, 4rem); padding: clamp(1.1rem, 4vw, 3rem);
+  margin-block: 1.25rem; border-radius: .65rem; background: #e4eadf;
+}
+.project h3 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.045em; margin: .25rem 0 1rem; }
+.stack { font: .88rem/1.5 ui-monospace, Consolas, monospace; color: #344931; margin: 0; }
+.text-link { font-weight: 650; }
+.evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: center; gap: .8rem; }
+figure { margin: 0; }
+figure a { display: block; }
+img { display: block; width: 100%; height: auto; border: 1px solid #9baa97; border-radius: .35rem; }
+figcaption { font-size: .875rem; margin-top: .45rem; }
+.checkout { background: #e6ebe9; }
+.scenario { background: #223a35; color: #f6f8f4; align-self: center; padding: 1.2rem; border-radius: .4rem; }
+.scenario h4 { margin: 0; font-size: 1rem; }
+.scenario ol { margin: .65rem 0 0; padding: 0; list-style: none; }
+.scenario li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .65rem 0; border-top: 1px solid #77948b; }
+.footer { border-top: 1px solid #b6beb1; justify-content: flex-start; gap: 1.25rem; }
+.footer span { margin-right: auto; }
+.resume { background: white; width: min(100% - 2rem, 50rem); margin: 0 auto 3rem; padding: clamp(1.15rem, 5vw, 3rem); }
+.resume h1 { font-size: clamp(2.8rem, 8vw, 4.2rem); letter-spacing: -.05em; }
+.resume h2 { font-size: 1.5rem; border-bottom: 1px solid #b6beb1; padding-bottom: .3rem; margin-top: 1.4rem; }
+.resume h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.resume h3 span { font: .9rem "Segoe UI", sans-serif; margin-left: .5rem; }
+.resume ul { margin: 0; padding-left: 1.25rem; }
+@media (max-width: 690px) {
+  .hero, .project { grid-template-columns: 1fr; }
+  .shell { width: calc(100% - 2rem); }
+}
+@media (max-width: 420px) {
+  .evidence { grid-template-columns: 1fr; }
+}
+@page { margin: .6in; }
+@media print {
+  :root { background: white; }
+  .resume-nav { display: none; }
+  .resume { margin: 0; padding: 0; width: 100%; font-size: 11pt; line-height: 1.37; }
+  .resume h1 { font-size: 29pt; }
+  .resume section { break-inside: avoid; }
+}
+@media print {
+  .resume { font-size: 10.5pt; line-height: 1.28; }
+  .resume p { margin: .37rem 0; }
+  .resume h2 { margin: .85rem 0 .38rem; font-size: 1.35rem; }
+  .resume h3 { margin: .65rem 0 .22rem; }
+  .resume li + li { margin-top: .12rem; }
+}
+@media print {
+  .resume { color: #151915; animation: none !important; opacity: 1; translate: none; }
+}

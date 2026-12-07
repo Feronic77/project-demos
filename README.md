@@ -1,6 +1,6 @@
 # Project demos
 
-Four browser-based software demos for Nishal K V, built with Codex. The school, clinic, campus, and workshop records are fictional.
+A directory of Nishal K V’s browser-based software demos. The demos use fictional records.
 
 [Open the live demos](https://feronic77.github.io/project-demos/)
 
